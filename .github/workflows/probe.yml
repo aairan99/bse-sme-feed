@@ -1,0 +1,31 @@
+name: Probe BSE SME routes
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        run: |
+          P=PublicIssues/SMEIPODRHP.aspx
+          t() { rm -f /tmp/o; r=$(curl -s -m 40 $2 -o /tmp/o -w '%{http_code} %{size_download}' "$1" || true); n=$(grep -o 'download' /tmp/o 2>/dev/null | wc -l); echo "$r dl=$n $3 $1" >> probe.txt; }
+          : > probe.txt
+          t "https://www.bsesme.com/$P" "" direct
+          t "http://www.bsesme.com/$P" "" http
+          t "https://bsesme.com/$P" "" nowww
+          t "https://www.bsesme.com/$P" "-6" ipv6
+          t "https://r.jina.ai/https://www.bsesme.com/$P" "" jina
+          t "https://archive.org/wayback/available?url=bsesme.com/$P" "" wayback
+          t "https://www.bseindia.com/" "" bseindia
+          t "https://api.bseindia.com/BseIndiaAPI/api/DefaultData/w" "" bseapi
+          curl -s -m 30 ipinfo.io/country >> probe.txt || true
+          cat probe.txt
+      - name: Commit
+        run: |
+          git config user.name "bse-sme-feed bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add probe.txt && git commit -m probe && git push

@@ -1,0 +1,9 @@
+000 0 dl=0 direct https://www.bsesme.com/PublicIssues/SMEIPODRHP.aspx
+000 0 dl=0 http http://www.bsesme.com/PublicIssues/SMEIPODRHP.aspx
+000 0 dl=0 nowww https://bsesme.com/PublicIssues/SMEIPODRHP.aspx
+000 0 dl=0 ipv6 https://www.bsesme.com/PublicIssues/SMEIPODRHP.aspx
+200 105 dl=0 jina https://r.jina.ai/https://www.bsesme.com/PublicIssues/SMEIPODRHP.aspx
+200 258 dl=0 wayback https://archive.org/wayback/available?url=bsesme.com/PublicIssues/SMEIPODRHP.aspx
+200 16806 dl=0 bseindia https://www.bseindia.com/
+403 411 dl=0 bseapi https://api.bseindia.com/BseIndiaAPI/api/DefaultData/w
+US

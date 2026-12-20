@@ -1,5 +1,5 @@
 {
- "run_at_utc": "2026-12-19T15:52:04",
+ "run_at_utc": "2026-12-20T16:05:56",
  "pages": {
   "DRHP": "failed: could not fetch https://www.bsesme.com/PublicIssues/SMEIPODRHP.aspx",
   "RHP": "failed: could not fetch https://www.bsesme.com/PublicIssues/RHP.aspx"
